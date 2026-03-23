@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .card-base {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-slate-900 text-white hover:bg-slate-800 active:bg-slate-700 transition-colors rounded-lg px-4 py-2 font-medium;
+  }
+
+  .input-base {
+    @apply bg-white border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 outline-none transition-all placeholder:text-slate-400;
+  }
+}
+
+/* Tiptap Editor Styles */
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  /* slate-400 */
+  pointer-events: none;
+  height: 0;
+}
+
+/* Explicit text formatting overrides to ensure visibility regardless of Tailwind Preflight */
+.ProseMirror strong,
+.ProseMirror b {
+  font-weight: 700 !important;
+  color: inherit;
+}
+
+.ProseMirror em,
+.ProseMirror i {
+  font-style: italic !important;
+}
+
+.ProseMirror u {
+  text-decoration: underline !important;
+}
+
+.ProseMirror s,
+.ProseMirror strike {
+  text-decoration: line-through !important;
+}
+
+/* Ensure headings in editor look consistent with Tailwind Typography defaults if not using prose-headings */
+.ProseMirror h1 {
+  @apply text-3xl font-bold mb-4 mt-6;
+}
+
+.ProseMirror h2 {
+  @apply text-2xl font-bold mb-3 mt-5;
+}
+
+.ProseMirror h3 {
+  @apply text-xl font-bold mb-2 mt-4;
+}
+
+.ProseMirror p {
+  @apply mb-3 leading-relaxed;
+}
+
+.ProseMirror ul {
+  @apply list-disc list-outside ml-4 mb-3;
+}
+
+.ProseMirror ol {
+  @apply list-decimal list-outside ml-4 mb-3;
+}
